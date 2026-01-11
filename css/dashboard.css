@@ -1,0 +1,554 @@
+/* ===================================
+   DASHBOARD LAYOUT
+   =================================== */
+
+.dashboard-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* ===================================
+   HEADER SECTION
+   =================================== */
+
+.header {
+    position: relative;
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    opacity: 0;
+    transform: translateY(-50px);
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: var(--font-weight-extrabold);
+    background: linear-gradient(135deg, #ffffff 0%, #00d4ff 50%, #7b2ff7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.header-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.header-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    border-radius: 2px;
+    opacity: 0.6;
+}
+
+/* ===================================
+   METRICS SECTION
+   =================================== */
+
+.metrics-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Individual Metric Card */
+.metric-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(103, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+}
+
+.metric-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(103, 126, 234, 0.2);
+}
+
+.metric-card:hover::before {
+    opacity: 1;
+}
+
+/* Metric Icon */
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-primary);
+    transition: all var(--transition-normal);
+}
+
+.metric-card:hover .metric-icon {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 10px var(--accent-primary));
+}
+
+.metric-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Metric Content */
+.metric-content {
+    position: relative;
+    z-index: 2;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-xs);
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-extrabold);
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-unit {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-tertiary);
+}
+
+/* Metric Glow Effect */
+.metric-glow {
+    position: absolute;
+    bottom: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(103, 126, 234, 0.3), transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+    pointer-events: none;
+}
+
+.metric-card:hover .metric-glow {
+    opacity: 1;
+}
+
+/* Specific Metric Card Colors */
+.metric-card[data-metric="total-patients"] .metric-icon {
+    color: #1ABC9C;
+}
+
+.metric-card[data-metric="total-patients"]:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(26, 188, 156, 0.3);
+}
+
+.metric-card[data-metric="avg-charges"] .metric-icon {
+    color: #F39C12;
+}
+
+.metric-card[data-metric="avg-charges"]:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(243, 156, 18, 0.3);
+}
+
+.metric-card[data-metric="avg-age"] .metric-icon {
+    color: #3498DB;
+}
+
+.metric-card[data-metric="avg-age"]:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(52, 152, 219, 0.3);
+}
+
+.metric-card[data-metric="smoker-pct"] .metric-icon {
+    color: #E74C3C;
+}
+
+.metric-card[data-metric="smoker-pct"]:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(231, 76, 60, 0.3);
+}
+
+.metric-card[data-metric="avg-bmi"] .metric-icon {
+    color: #9B59B6;
+}
+
+.metric-card[data-metric="avg-bmi"]:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 40px rgba(155, 89, 182, 0.3);
+}
+
+/* ===================================
+   CHARTS GRID LAYOUT
+   =================================== */
+
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Chart Container Sizes for Grid */
+#box-plot-container {
+    grid-column: span 6;
+    height: 400px;
+}
+
+#scatter-plot-container {
+    grid-column: span 6;
+    height: 400px;
+}
+
+#histogram-container {
+    grid-column: span 4;
+    height: 350px;
+}
+
+#radial-chart-container {
+    grid-column: span 4;
+    height: 350px;
+}
+
+#area-chart-container {
+    grid-column: span 4;
+    height: 350px;
+}
+
+#donut-chart-container {
+    grid-column: span 4;
+    height: 350px;
+}
+
+#bar-chart-container {
+    grid-column: span 8;
+    height: 350px;
+}
+
+#heatmap-container {
+    grid-column: span 12;
+    height: 500px;
+}
+
+/* Filter Panel */
+.filter-panel-wrapper {
+    position: fixed;
+    top: 50%;
+    right: var(--spacing-md);
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.filter-panel-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    width: 280px;
+    box-shadow: var(--shadow-xl);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: var(--spacing-sm);
+}
+
+.filter-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.filter-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.filter-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+/* Custom Checkbox */
+.checkbox-group {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Switches */
+.toggle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-slider {
+    width: 36px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #fff;
+    top: 2px;
+    left: 2px;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked+.toggle-slider {
+    background-color: var(--accent-primary);
+}
+
+.toggle-switch input:checked+.toggle-slider::before {
+    transform: translateX(16px);
+}
+
+.toggle-label {
+    font-size: 0.9rem;
+}
+
+/* Pills */
+.pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 4px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pill.active {
+    background: var(--accent-primary);
+    color: #fff;
+    border-color: var(--accent-primary);
+}
+
+/* Range Slider */
+.range-slider-container {
+    position: relative;
+    height: 30px;
+}
+
+.range-slider {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+    appearance: none;
+    background: none;
+    height: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.range-slider::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    margin-top: -6px;
+    /* Adjust for centering */
+}
+
+.slider-track {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 4px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    z-index: 1;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+/* Tablet */
+@media (max-width: 1199px) {
+    .dashboard-container {
+        padding: var(--spacing-md);
+        margin-right: 0;
+        /* Removing space reserved for filter panel/fixed positioning */
+    }
+
+    .charts-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #box-plot-container,
+    #scatter-plot-container,
+    #histogram-container,
+    #radial-chart-container,
+    #area-chart-container,
+    #donut-chart-container,
+    #bar-chart-container,
+    #heatmap-container {
+        grid-column: span 1;
+    }
+
+    #heatmap-container {
+        grid-column: span 2;
+    }
+
+    /* Make filter panel relative/collapsible on smaller screens */
+    .filter-panel-wrapper {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .filter-panel-container {
+        width: 100%;
+        max-height: none;
+    }
+
+    .filter-group {
+        display: inline-block;
+        width: 48%;
+        vertical-align: top;
+        margin-right: 2%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .dashboard-container {
+        padding: var(--spacing-sm);
+    }
+
+    .metrics-section {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    #heatmap-container {
+        grid-column: span 1;
+    }
+
+    .filter-group {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .header-title {
+        font-size: 2rem;
+    }
+}
